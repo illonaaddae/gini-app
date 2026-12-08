@@ -28,6 +28,15 @@ function countWords(text) {
   return trimmed === "" ? 0 : trimmed.split(/\s+/).length;
 }
 
+export const config = {
+  path: "/api/gift",
+  rateLimit: {
+    windowLimit: 10,
+    windowSize: 60,
+    aggregateBy: ["ip", "domain"],
+  },
+};
+
 export default async function handler(request, context) {
   if (request.method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
@@ -80,7 +89,7 @@ export default async function handler(request, context) {
       model: AI_MODEL,
       messages: [
         { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt },
+        { role: "user", content: trimmed },
       ],
       stream: true,
     }),
